@@ -1,0 +1,47 @@
+name: Public TimeTree Sync
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: public-timetree-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        source: [namikeshi, myojou, ion_heroines, nonfic_official, ilife_official, lastscene_official, fp_schedule, kareai, kimikyun_schedule, toripre_calendar, mrcr]
+    env:
+      PUBLIC_GOOGLE_CALENDAR_IDS: ${{ secrets.PUBLIC_GOOGLE_CALENDAR_IDS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p 'test_public_sync.py'
+      - name: Authenticate to Google
+        id: google-auth
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/1029689713294/locations/global/workloadIdentityPools/timetree-github/providers/github-actions
+          service_account: timetree-calendar-sync@project-032f97a2-7b13-4055-975.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/calendar
+      - name: Sync to dedicated Google calendars
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.google-auth.outputs.access_token }}
+        run: python src/public_sync.py --source "${{ matrix.source }}"

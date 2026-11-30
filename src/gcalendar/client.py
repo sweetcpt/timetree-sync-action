@@ -2,11 +2,20 @@ import json
 from typing import ClassVar
 
 from google.oauth2 import service_account
+from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 
 
 class GoogleCalendarClient:
     SCOPES: ClassVar[list[str]] = ["https://www.googleapis.com/auth/calendar"]
+
+    @classmethod
+    def from_access_token(cls, token: str):
+        if not token:
+            raise ValueError("Google access token is missing")
+        client = cls.__new__(cls)
+        client._service = build("calendar", "v3", credentials=Credentials(token))
+        return client
 
     def __init__(self, credentials_json: str):
         credentials_info = json.loads(credentials_json)
@@ -35,7 +44,7 @@ class GoogleCalendarClient:
             .execute()
         )
 
-    def list_events(self, calendar_id: str):
+    def list_events(self, calendar_id: str, single_events: bool = True):
         events = []
         page_token = None
         while True:
@@ -43,7 +52,7 @@ class GoogleCalendarClient:
                 self._service.events()
                 .list(
                     calendarId=calendar_id,
-                    singleEvents=True,
+                    singleEvents=single_events,
                     maxResults=2500,
                     pageToken=page_token,
                 )
