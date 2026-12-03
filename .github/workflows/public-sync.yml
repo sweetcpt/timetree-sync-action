@@ -3,7 +3,7 @@ name: Public TimeTree Sync
 on:
   workflow_dispatch:
   schedule:
-    - cron: '23 * * * *'
+    - cron: '23 0,12 * * *'
 
 permissions:
   contents: read
