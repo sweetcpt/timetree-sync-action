@@ -1,15 +1,52 @@
 {
   "sources": [
-    {"code": "namikeshi", "name": "なみだ色の消しごむ"},
-    {"code": "myojou", "name": "【公式】myojou"},
-    {"code": "ion_heroines", "name": "iON!"},
-    {"code": "nonfic_official", "name": "のんふぃく！"},
-    {"code": "ilife_official", "name": "iLiFE!"},
-    {"code": "lastscene_official", "name": "ラストシーン"},
-    {"code": "fp_schedule", "name": "ファーストプレイリスト"},
-    {"code": "kareai", "name": "カレアイスケジュール"},
-    {"code": "kimikyun_schedule", "name": "君に、胸キュン。"},
-    {"code": "toripre_calendar", "name": "虜なるプレリュード"},
-    {"code": "mrcr", "name": "マリークラウン"}
+    {
+      "code": "namikeshi",
+      "name": "なみだ色の消しごむ"
+    },
+    {
+      "code": "myojou",
+      "name": "【公式】myojou"
+    },
+    {
+      "code": "ion_heroines",
+      "name": "iON!"
+    },
+    {
+      "code": "nonfic_official",
+      "name": "のんふぃく！"
+    },
+    {
+      "code": "ilife_official",
+      "name": "iLiFE!"
+    },
+    {
+      "code": "lastscene_official",
+      "name": "ラストシーン"
+    },
+    {
+      "code": "fp_schedule",
+      "name": "ファーストプレイリスト"
+    },
+    {
+      "code": "kareai",
+      "name": "カレアイスケジュール"
+    },
+    {
+      "code": "kimikyun_schedule",
+      "name": "君に、胸キュン。"
+    },
+    {
+      "code": "toripre_calendar",
+      "name": "虜なるプレリュード"
+    },
+    {
+      "code": "mrcr",
+      "name": "マリークラウン"
+    },
+    {
+      "code": "starhoney",
+      "name": "StarHoney活动行程"
+    }
   ]
 }
